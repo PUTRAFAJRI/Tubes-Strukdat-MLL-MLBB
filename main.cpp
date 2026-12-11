@@ -1,7 +1,59 @@
 #include "ML.h"
 
-int main()
-{
+int bacaInt() {
+    string s;
+    while (true) {
+        if (!getline(cin, s)) return 0;
+        if (!s.empty()) {
+            bool valid = true;
+            int start = (s[0] == '-') ? 1 : 0;
+            if (start == 1 && s.length() == 1) valid = false;
+            for (int i = start; i < (int)s.length(); i++) {
+                if (s[i] < '0' || s[i] > '9') {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid) return stoi(s);
+        }
+        cout << "Input harus angka: ";
+    }
+}
+
+float bacaFloat() {
+    string s;
+    while (true) {
+        if (!getline(cin, s)) return 0.0f;
+        if (!s.empty()) {
+            bool valid = true;
+            int titik = 0;
+            int start = (s[0] == '-') ? 1 : 0;
+            if (start == 1 && s.length() == 1) valid = false;
+            for (int i = start; i < (int)s.length(); i++) {
+                if (s[i] == '.') {
+                    titik++;
+                    if (titik > 1) {
+                        valid = false;
+                        break;
+                    }
+                } else if (s[i] < '0' || s[i] > '9') {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid) return stof(s);
+        }
+        cout << "Input harus angka desimal/bulat: ";
+    }
+}
+
+string bacaString() {
+    string s;
+    if (!getline(cin, s)) return "";
+    return s;
+}
+
+int main() {
     ListSeason L;
     adrSeason p;
     adrHero q;
@@ -84,21 +136,21 @@ int main()
     int pilihan;
     do {
         tampilkanMenu();
-        cin >> pilihan;
+        pilihan = bacaInt();
+        if (cin.eof()) break;
 
         if (pilihan == 1) {
             int nomor, tahun;
             string tema;
             cout << "Nomor Season: ";
-            cin >> nomor;
+            nomor = bacaInt();
             if (findParent(L, nomor) != nullptr) {
                 cout << "Season " << nomor << " sudah terdaftar!" << endl;
             } else {
-                cin.ignore();
                 cout << "Nama Tema Season: ";
-                getline(cin, tema);
+                tema = bacaString();
                 cout << "Tahun Rilis: ";
-                cin >> tahun;
+                tahun = bacaInt();
                 p = createParent(nomor, tema, tahun);
                 insertParent(L, p);
                 cout << "Season berhasil ditambahkan." << endl;
@@ -106,25 +158,24 @@ int main()
         } else if (pilihan == 2) {
             int nomor;
             cout << "Masukkan Nomor Season tujuan: ";
-            cin >> nomor;
+            nomor = bacaInt();
             p = findParent(L, nomor);
             if (p == nullptr) {
                 cout << "Season tidak ditemukan." << endl;
             } else {
                 string nama, role;
                 float wr, br;
-                cin.ignore();
                 cout << "Nama Hero: ";
-                getline(cin, nama);
+                nama = bacaString();
                 if (findChild(p, nama) != nullptr) {
                     cout << "Hero sudah ada di Season " << nomor << "!" << endl;
                 } else {
                     cout << "Role: ";
-                    getline(cin, role);
+                    role = bacaString();
                     cout << "Win Rate (%): ";
-                    cin >> wr;
+                    wr = bacaFloat();
                     cout << "Ban Rate (%): ";
-                    cin >> br;
+                    br = bacaFloat();
                     q = createChild(nama, role, wr, br);
                     insertChild(p, q);
                     cout << "Hero berhasil ditambahkan." << endl;
@@ -133,26 +184,25 @@ int main()
         } else if (pilihan == 3) {
             int nomor;
             cout << "Masukkan Nomor Season yang akan dihapus: ";
-            cin >> nomor;
+            nomor = bacaInt();
             deleteParent(L, nomor);
         } else if (pilihan == 4) {
             int nomor;
             string nama;
             cout << "Masukkan Nomor Season: ";
-            cin >> nomor;
+            nomor = bacaInt();
             p = findParent(L, nomor);
             if (p == nullptr) {
                 cout << "Season tidak ditemukan." << endl;
             } else {
-                cin.ignore();
                 cout << "Masukkan Nama Hero yang akan dihapus: ";
-                getline(cin, nama);
+                nama = bacaString();
                 deleteChild(p, nama);
             }
         } else if (pilihan == 5) {
             int nomor;
             cout << "Masukkan Nomor Season yang dicari: ";
-            cin >> nomor;
+            nomor = bacaInt();
             p = findParent(L, nomor);
             if (p != nullptr) {
                 cout << "Ditemukan -> Season " << p->info.nomorSeason
@@ -165,14 +215,13 @@ int main()
             int nomor;
             string nama;
             cout << "Masukkan Nomor Season: ";
-            cin >> nomor;
+            nomor = bacaInt();
             p = findParent(L, nomor);
             if (p == nullptr) {
                 cout << "Season tidak ditemukan." << endl;
             } else {
-                cin.ignore();
                 cout << "Masukkan Nama Hero yang dicari: ";
-                getline(cin, nama);
+                nama = bacaString();
                 q = findChild(p, nama);
                 if (q != nullptr) {
                     cout << "Ditemukan -> " << q->info.namaHero
@@ -187,35 +236,33 @@ int main()
         } else if (pilihan == 8) {
             int nomor;
             cout << "Masukkan Nomor Season: ";
-            cin >> nomor;
+            nomor = bacaInt();
             printChild(findParent(L, nomor));
         } else if (pilihan == 9) {
             printAll(L);
         } else if (pilihan == 10) {
             string nama, role;
             float wr, br;
-            cin.ignore();
             cout << "Nama Hero All-Meta: ";
-            getline(cin, nama);
+            nama = bacaString();
             cout << "Role: ";
-            getline(cin, role);
+            role = bacaString();
             cout << "Win Rate (%): ";
-            cin >> wr;
+            wr = bacaFloat();
             cout << "Ban Rate (%): ";
-            cin >> br;
+            br = bacaFloat();
             insertHeroToAllSeasons(L, nama, role, wr, br);
         } else if (pilihan == 11) {
             string nama;
-            cin.ignore();
             cout << "Nama Hero All-Meta yang akan dihapus: ";
-            getline(cin, nama);
+            nama = bacaString();
             deleteHeroFromAllSeasons(L, nama);
         } else if (pilihan == 12) {
             printAllMetaHeroes(L);
         } else if (pilihan == 13) {
             int nomor;
             cout << "Masukkan Nomor Season: ";
-            cin >> nomor;
+            nomor = bacaInt();
             p = findParent(L, nomor);
             if (p == nullptr) {
                 cout << "Season tidak ditemukan." << endl;
@@ -226,6 +273,8 @@ int main()
                 cout << "Hero Ban Rate Tertinggi di Season " << nomor << ": "
                      << q->info.namaHero << " (" << q->info.banRate << "%)" << endl;
             }
+        } else if (pilihan != 0) {
+            cout << "Menu tidak tersedia." << endl;
         }
     } while (pilihan != 0);
 

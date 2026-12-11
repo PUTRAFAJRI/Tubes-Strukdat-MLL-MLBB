@@ -1,0 +1,8 @@
+# depslib dependency file v1.0
+1796651015 source:c:\sem 3\std\tubes std\ml.cpp
+	"ML.h"
+
+1796651552 c:\sem 3\std\tubes std\ml.h
+	<iostream>
+	<string>
+
